@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo arrival plan · Mon 21 Dec</title>
+<meta name="claude:search" content="A phone-friendly itinerary from clearing customs at Narita Airport to Shibuya and then to Hotel New Otani Tokyo on Monday 21 December 2026. Enter the time customs is cleared to get an estimated schedule, tick off each step, view simple route maps and open live directions.">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1c2230;--mute:#626a7a;--line:#e2ddd2;--red:#c0362c;--green:#14804a;--orange:#d9730d;--soft:#f7f5f0}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2a;--ink:#eef0f4;--mute:#a3abbc;--line:#2d3444;--red:#ff7b6e;--green:#4fcf8c;--orange:#ffab4d;--soft:#222937}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:560px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:27px;line-height:1.15;margin:6px 0}
+h2{font-size:19px;margin:26px 0 10px}
+p{margin:8px 0}
+.mute{color:var(--mute);font-size:14px}
+.card,details.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:13px;color:var(--mute);min-width:0}
+input[type=time],select{width:100%;min-width:0;height:46px;margin-top:4px;font:inherit;font-size:17px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 10px;-webkit-appearance:none;appearance:none}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl b{width:62px;flex:none;font-variant-numeric:tabular-nums}
+.warn{border-left:5px solid var(--orange)}
+summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+.n{width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--card);display:grid;place-items:center;font-weight:700;flex:none}
+summary span.t{flex:1;font-weight:650}
+summary small{display:block;color:var(--mute);font-weight:400}
+summary:after{content:"›";font-size:26px;color:var(--mute);transition:.2s}
+details[open] summary:after{transform:rotate(90deg)}
+details.done .n{background:var(--green)}
+ol.do{padding-left:22px}ol.do li{margin:7px 0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 16px/1.2 inherit;font-family:inherit;text-decoration:none;text-align:center;padding:8px;margin-top:8px;width:100%;cursor:pointer}
+.btn.p{background:var(--red);border-color:var(--red);color:var(--card)}
+.go{background:var(--green);border-color:var(--green);color:var(--card);margin-top:14px;min-height:54px}
+svg{display:block;width:100%;height:auto;background:var(--soft);border-radius:12px;margin:10px 0}
+svg text{fill:var(--ink);font:600 13px -apple-system,sans-serif}
+svg text.s{fill:var(--mute);font-weight:400;font-size:11px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:.3s}
+.jp{font-size:22px;line-height:1.6}
+a{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<div class="mute">Monday 21 December 2026 · all times Japan time</div>
+<h1>Narita → Shibuya → Hotel New Otani</h1>
+<p class="mute" id="count">3 steps</p>
+<div class="bar"><i id="bar"></i></div>
+
+<h2>Set the times</h2>
+<div class="card">
+  <div class="grid">
+    <label class="f">Cleared customs<input type="time" id="out" value="16:00"></label>
+    <label class="f">Narita terminal<select id="term"><option value="1">Terminal 1</option><option value="2">Terminal 2</option><option value="3">Terminal 3</option></select></label>
+    <label class="f" style="grid-column:1/-1">Leave Shibuya<input type="time" id="leave" value="21:00"></label>
+  </div>
+  <p class="mute">The times above are placeholders. Change them to match the day.</p>
+</div>
+
+<div class="card">
+  <ul class="tl">
+    <li><b id="t1">16:00</b><span>Cleared customs at Narita</span></li>
+    <li><b id="t2">16:20</b><span>Catch the next train to Shibuya from about now</span></li>
+    <li><b id="t3">17:40</b><span>Arrive Shibuya (if boarding straight away)</span></li>
+    <li><b id="t4">21:00</b><span>Leave for the Ginza Line</span></li>
+    <li><b id="t5">21:35</b><span>At Hotel New Otani (estimate)</span></li>
+  </ul>
+</div>
+<div class="card warn" id="alert" hidden></div>
+
+<h2>Steps</h2>
+
+<details class="step" open>
+<summary><span class="n">1</span><span class="t">Narita Express to Shibuya<small>About 75–85 min · ¥3,330 · no changes</small></span></summary>
+<ol class="do">
+<li id="t3note">Follow signs to <b>Trains / JR</b> in the basement.</li>
+<li>At the JR ticket office or machines, buy <b>Narita Express (N'EX) to Shibuya</b>. It is a reserved seat, so keep the seat ticket. <b>Tapping Suica alone isn't enough</b> for this train.</li>
+<li><b>Check the board says Shibuya.</b> Not every N'EX stops there (some run only to Tokyo, then elsewhere).</li>
+<li>Sit in the car and seat printed on the ticket. Trains can split, so the car number matters.</li>
+<li>Get off at <b>Shibuya</b>.</li>
+</ol>
+<svg viewBox="0 0 340 150" role="img" aria-label="Schematic map from Narita east of Tokyo to Shibuya in the west via Tokyo and Shinagawa">
+<path d="M300 35 L200 70 L175 115 L60 80" fill="none" stroke="var(--green)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="var(--card)" stroke="var(--green)" stroke-width="4"><circle cx="300" cy="35" r="9"/><circle cx="200" cy="70" r="6"/><circle cx="175" cy="115" r="6"/><circle cx="60" cy="80" r="9"/></g>
+<g text-anchor="middle"><text x="284" y="18">Narita Airport</text><text x="200" y="55">Tokyo</text><text x="175" y="137">Shinagawa</text><text x="60" y="60">Shibuya</text></g>
+<text class="s" x="10" y="16">Schematic, not to scale · west ← → east</text>
+</svg>
+<a class="btn p" target="_blank" rel="noopener" href="https://maps.apple.com/?saddr=Narita+International+Airport&daddr=Shibuya+Station&dirflg=r">Live route in Apple Maps</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Narita+International+Airport&destination=Shibuya+Station&travelmode=transit">Live route in Google Maps</a>
+<p class="mute"><b>Missed it or no seats?</b> The Airport Limousine Bus also runs to Shibuya (about ¥2,500–3,600, roughly 1½–2 hours, few departures). <a href="https://www.limousinebus.co.jp/en/line/detail/Narita-Shibuya/" target="_blank" rel="noopener">Bus times</a></p>
+<input type="checkbox" id="c1" hidden><button type="button" class="btn go" id="b1">Arrived in Shibuya: next step →</button>
+</details>
+
+<details class="step">
+<summary><span class="n">2</span><span class="t">Ginza Line to Akasaka-mitsuke<small>About 11 min · ¥180 (IC ¥178) · no changes</small></span></summary>
+<ol class="do">
+<li>In Shibuya, follow the <b>orange “G” Ginza Line</b> signs. The platform is upstairs (3rd floor), not underground. Allow 10 minutes to find it.</li>
+<li><b>Bring the Suica card</b> and top it up first if it's low.</li>
+<li><b>Tap the Suica</b> at the gate going in and again coming out (¥178).</li>
+<li>Board toward <b>Asakusa</b> (a train ending at Ueno is fine too).</li>
+<li>Ride 4 stops: Omote-sando, Gaiemmae, Aoyama-itchome, <b>Akasaka-mitsuke</b>.</li>
+<li>Don't leave it late: aim to go by <b>23:30</b>. Check the last train on the day.</li>
+</ol>
+<svg viewBox="0 0 340 110" role="img" aria-label="Ginza Line stops from Shibuya to Akasaka-mitsuke">
+<path d="M32 50H308" stroke="var(--orange)" stroke-width="7" stroke-linecap="round"/>
+<g fill="var(--card)" stroke="var(--orange)" stroke-width="4"><circle cx="32" cy="50" r="9"/><circle cx="101" cy="50" r="7"/><circle cx="170" cy="50" r="7"/><circle cx="239" cy="50" r="7"/><circle cx="308" cy="50" r="10"/></g>
+<g text-anchor="middle"><text x="32" y="30">Shibuya</text><text class="s" x="101" y="75">Omote-</text><text class="s" x="101" y="88">sando</text><text class="s" x="170" y="75">Gaiemmae</text><text class="s" x="239" y="75">Aoyama-</text><text class="s" x="239" y="88">itchome</text><text x="292" y="30">Akasaka-mitsuke</text></g>
+</svg>
+<a class="btn p" target="_blank" rel="noopener" href="https://maps.apple.com/?saddr=Shibuya+Station&daddr=Akasaka-mitsuke+Station&dirflg=r">Live route in Apple Maps</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Shibuya+Station&destination=Akasaka-mitsuke+Station&travelmode=transit">Live route in Google Maps</a>
+<input type="checkbox" id="c2" hidden><button type="button" class="btn go" id="b2">Off at Akasaka-mitsuke: next step →</button>
+</details>
+
+<details class="step">
+<summary><span class="n">3</span><span class="t">Walk to Hotel New Otani<small>About 3 min from Exit D</small></span></summary>
+<ol class="do">
+<li>Leave by <b>Exit D</b>.</li>
+<li>Head over the moat at Benkei Bridge to the hotel grounds. Use the live walking map to stay on track, especially in the dark.</li>
+<li>With heavy bags, a short taxi from the station is an easy option.</li>
+</ol>
+<svg viewBox="0 0 340 150" role="img" aria-label="Sketch: from Akasaka-mitsuke Exit D, cross Benkei Bridge to Hotel New Otani">
+<path d="M0 78 C90 62 210 98 340 76" fill="none" stroke="#5a9bd4" stroke-width="26" opacity=".45"/>
+<path d="M70 122 L140 100 L170 60 L245 35" fill="none" stroke="var(--red)" stroke-width="5" stroke-dasharray="9 6"/>
+<circle cx="70" cy="122" r="9" fill="var(--orange)"/>
+<rect x="245" y="18" width="30" height="30" rx="5" fill="var(--red)"/>
+<text x="20" y="144">Akasaka-mitsuke Exit D</text>
+<text x="172" y="86">Benkei Bridge</text>
+<text x="262" y="66" text-anchor="middle">New Otani</text>
+<text class="s" x="10" y="16">Sketch only, not to scale</text>
+</svg>
+<a class="btn p" target="_blank" rel="noopener" href="https://maps.apple.com/?saddr=Akasaka-mitsuke+Station&daddr=Hotel+New+Otani+Tokyo&dirflg=w">Walking map (Apple)</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Akasaka-mitsuke+Station&destination=Hotel+New+Otani+Tokyo&travelmode=walking">Walking map (Google)</a>
+<input type="checkbox" id="c3" hidden><button type="button" class="btn go" id="b3">Checked in 🎉</button>
+</details>
+
+<button type="button" class="btn" id="reset">Start steps again</button>
+
+<h2>Show a taxi driver (if necessary)</h2>
+<div class="card">
+<p class="jp" lang="ja">ホテルニューオータニ（東京）までお願いします。<br>〒102-8578 東京都千代田区紀尾井町4-1</p>
+<p class="mute">“Hotel New Otani Tokyo, please.” 4-1 Kioi-cho, Chiyoda-ku.<br>Hotel phone: <a href="tel:+81332651111">+81 3-3265-1111</a></p>
+<p class="mute">From Shibuya by taxi: about 20 min and ¥1,800 by the hotel's estimate. Expect more late at night.</p>
+</div>
+
+<h2>Before you go</h2>
+<div class="card mute">Checked 19 December 2026. The hotel details come from the <a href="https://www.newotani.co.jp/en/tokyo/access/" target="_blank" rel="noopener">hotel's access page</a>. Train and bus fares and durations come from third-party listings, because the operators' own pages could not be opened. Confirm on the day with <a href="https://www.jreast.co.jp/multi/en/nex/" target="_blank" rel="noopener">JR East N'EX</a> and a live map. Schedule times are estimates, not booked departures.</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},KEY="tokyo-arrival-2";
+var fields=["out","term","leave","c1","c2","c3"];
+try{var s=JSON.parse(localStorage.getItem(KEY)||"{}");fields.forEach(function(i){if(i in s){var e=$(i);if(e.type==="checkbox")e.checked=s[i];else e.value=s[i]}})}catch(e){}
+function min(v,d){var m=/^(\d\d):(\d\d)/.exec(v);return m?+m[1]*60+ +m[2]:d}
+function hm(n){n=(n+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function update(){
+   var term=$("term").value,
+  out=min($("out").value,960),
+  train=out+(term==="3"?35:20),arr=train+80,
+  leave=min($("leave").value,1260);
+  if(leave<300)leave+=1440;
+  var hotel=leave+35;
+  [out,train,arr,leave,hotel].forEach(function(v,i){$("t"+(i+1)).textContent=hm(v)});
+  $("t3note").innerHTML=term==="3"?"Terminal 3 has no station: follow signs to <b>Terminal 2</b> (walk or free shuttle), then <b>Trains / JR</b>.":"Follow signs to <b>Trains / JR</b> in the basement.";
+  var w=[];
+  if(train>21*60+15)w.push("<b>Late arrival.</b> The last Narita Express is listed at about 21:45, and it may not be one that stops at Shibuya. Check in advance and have a backup (bus, or another train or taxi).");
+  if(arr>leave)w.push("<b>Times clash.</b> Arrival in Shibuya is after the time set to leave.");
+  if(leave>23*60+30)w.push("<b>Very late.</b> The last Ginza Line train may be gone. Plan on a taxi.");
+  $("alert").hidden=!w.length;$("alert").innerHTML=w.join("<br><br>");
+  var n=0;[1,2,3].forEach(function(i){var c=$("c"+i);c.closest("details").classList.toggle("done",c.checked);if(c.checked)n++});
+  $("count").textContent=n+" of 3 steps done";$("bar").style.width=n*100/3+"%";
+  try{var o={};fields.forEach(function(i){var e=$(i);o[i]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+fields.forEach(function(i){$(i).addEventListener("input",update);$(i).addEventListener("change",update)});
+[1,2,3].forEach(function(i){$("b"+i).addEventListener("click",function(){
+  $("c"+i).checked=true;update();
+  if(i===3){this.textContent="All done ✓";return}
+  var d=this.closest("details"),x=d.nextElementSibling;d.open=false;x.open=true;x.scrollIntoView({behavior:"smooth",block:"start"})
+})});
+$("reset").addEventListener("click",function(){
+  [1,2,3].forEach(function(i){$("c"+i).checked=false});$("b3").textContent="Checked in 🎉";update();
+  var a=document.querySelectorAll("details.step");[].forEach.call(a,function(d,n){d.open=n===0});a[0].scrollIntoView({behavior:"smooth",block:"start"})
+});
+var first=[1,2,3].filter(function(i){return !$("c"+i).checked})[0]||3;
+[].forEach.call(document.querySelectorAll("details.step"),function(d,n){d.open=n===first-1});
+if($("c3").checked)$("b3").textContent="All done ✓";
+update();
+})();
+</script>
+</body>
+</html>
